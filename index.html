@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全息探索 · 新元素</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- three.js 场景画布挂这里，canvas 铺满 -->
+  <div id="scene"></div>
+
+  <!-- 摄像头源（离屏，保持播放供 detectForVideo；用户看的是右下预览窗） -->
+  <video id="v" playsinline muted></video>
+  <!-- 摄像头预览小窗：镜像画面 + 双手骨架 + 捏合度 -->
+  <canvas id="preview" width="160" height="120"></canvas>
+  <!-- 手势状态提示（初始化→就绪→淡出 / 降级文案） -->
+  <div id="status" class="glass">初始化中…</div>
+  <!-- 探索状态胶囊：收拢 / 放大中 / 已锁定 / 已发现 -->
+  <div id="statePill" class="glass">
+    <span class="ptxt">收拢 · 张开手掌放大</span>
+    <span class="bar"><i></i></span>
+  </div>
+  <!-- 发现时刻字幕（t 达满淡入） -->
+  <div id="subtitle"></div>
+
+  <!-- 全息 HUD · 左上：元素参数读数 -->
+  <div id="hudLeft" class="hud">
+    <div class="hud-title">◢ UNNAMED ELEMENT ◣</div>
+    <div class="hud-row"><span class="k">LATTICE</span><span class="v" id="hudLattice">—</span></div>
+    <div class="hud-row"><span class="k">REVEAL</span><span class="v" id="hudReveal">0.0%</span></div>
+    <div class="hud-row"><span class="k">ENERGY</span><span class="v bar"><i id="hudEnergy"></i></span></div>
+    <div class="hud-row"><span class="k">SCAN</span><span class="v" id="hudScan">IDLE</span></div>
+  </div>
+  <!-- 全息 HUD · 右上：系统状态 -->
+  <div id="hudRight" class="hud">
+    <div class="hud-title">STATUS</div>
+    <div class="hud-row"><span class="k">MODE</span><span class="v" id="hudMode">EXPLORE</span></div>
+    <div class="hud-row"><span class="k">LOCK</span><span class="v" id="hudLock">OFF</span></div>
+    <div class="hud-row"><span class="k">HANDS</span><span class="v" id="hudHand">—</span></div>
+  </div>
+  <!-- 四角全息框（视野校正标记） -->
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <!-- 顶部玻璃工具条 -->
+  <header class="toolbar glass">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>全息探索</h1>
+      <span class="tag">Hologram · New Element</span>
+    </div>
+    <div class="controls">
+      <button id="playBtn" class="icon-btn" title="播放 / 暂停 自动演示">
+        <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18">
+          <path d="M8 5v14l11-7z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="resetBtn" class="icon-btn" title="收拢回原子">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 底部提示 -->
+  <div class="hint glass">手移旋转 · 张开放大揭示 · 捏合收拢 · 握拳锁定/解锁</div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="gesture.js"></script>
+  <script src="atom.js?v=15"></script>
+  <script src="app.js?v=15"></script>
+</body>
+</html>
